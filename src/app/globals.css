@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  --color-amber: #f59e0b;
+  --color-amber-light: #fbbf24;
+  --color-slate-50: #f8fafc;
+  --color-slate-900: #0f172a;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-dm-sans);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html,
+    body {
+      transition-property: background-color, color;
+      transition-duration: 350ms;
+      transition-timing-function: ease-in-out;
+    }
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-100;
+  }
+}
+
